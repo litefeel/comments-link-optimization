@@ -1,50 +1,49 @@
-# Comments Link Optimization #
-**Contributors:** litefeel  
-**Tags:** comments, seo, links  
-**Donate Link:** https://www.paypal.me/litefeel  
-**Requires at least:** 3.0.0  
-**Tested up to:** 4.7.3  
-**Stable tag:** 1.10.5  
-**License:** GPLv2  
-**License URI:** http://www.gnu.org/licenses/gpl-2.0.html  
+# Comments Link Optimization
+**Contributors:** litefeel<br>
+**Tags:** comments, seo, links<br>
+**Donate Link:** https://www.paypal.me/litefeel<br>
+**Requires at least:** 4.7<br>
+**Tested up to:** 7.1<br>
+**Requires PHP:** 5.6<br>
+**Stable tag:** 1.10.6<br>
+**License:** GPLv2 or later<br>
+**License URI:** https://www.gnu.org/licenses/gpl-2.0.html<br>
 
-Comments Link Optimization what prevent all search engine crawl your comments link.
+Adds a noindex interstitial to external links in comments.
 
-## Description ##
+## Description
 
-Comments Link Optimization what prevent all search engine crawl your comments link.
+External HTTP(S) links in comment author names and comment text open an interstitial on your site. The page shows the destination and lets the visitor decide whether to continue. It does not automatically redirect.
 
-Comments Link Optimization will modify link below.
+Comment text links use the WordPress HTML Tag Processor (WordPress 6.2 and later). On older WordPress versions only comment author links are wrapped. Internal links and comment reply links are left alone.
 
-* Comments author link.
-* Comments content link.
+## Installation
 
-Comment Optimize URL will not modify link below.
+Install and activate the plugin from the Plugins screen in WordPress.
 
-* Visitors reply link. (@user)
+## Frequently Asked Questions
 
-Related Links:
+### Do I need to change robots.txt?
 
-* <a href="https://www.litefeel.com/comments-link-optimization/" title="Comments Link Optimization Plugin for WordPress">Plugin Homepage</a>
-* <a href="https://www.litefeel.com/" title="Author For Comments Link Optimization Plugin">Author Homepage</a>
-* <a href="https://github.com/litefeel/comments-link-optimization" title="On GitHub">On GitHub</a>
+No. The interstitial includes a noindex, nofollow directive.
 
-## Installation ##
+### What about old interstitial links?
 
-You can find, download and install Comments Link Optimization directly from the **Plugins** section in WordPress.
+Old unsigned links are no longer accepted. Clear any page and CDN caches after upgrading so freshly rendered comments use the new links. WordPress authentication salt changes also invalidate previously generated interstitial URLs; clear caches if you rotate those salts.
 
-If you want to install manually, download and unzip the `comments-link-optimization.zip` file and upload to the `/wp-content/plugins/comments-link-optimization/` directory. Then activate the plugin through the **Plugins** section in WordPress.
+## Changelog
 
-## Frequently Asked Questions ##
+### 1.10.6
 
-### Do I need to create or modify the robots.txt file? ###
+* Secure external comment links with signed destinations and an explicit, script-free confirmation page.
+* Leave internal links intact and preserve query strings and fragments in external URLs.
 
-No. There is nofollow noindex on the jump page, and the search engine will not index the page.
+### 1.10.5
 
-### Do I need to modify the php file? ###
+* Change author to litefeel.
 
-No. After you install and activate the plugin needs to do nothing.
+## Upgrade Notice
 
-### How can add rel="nofollow" to comments link? ###
+### 1.10.6
 
-You do not need to add nofollow to comments link, Because there's nofollow noindex on the jump page, and the search engine will not index the page.
+Security update. Clear page and CDN caches after upgrading.

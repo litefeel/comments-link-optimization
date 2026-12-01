@@ -1,5 +1,10 @@
 ## Change Log ##
 
+### 1.10.6 ###
+
+* Secure external comment links with signed destinations and explicit confirmation.
+* Preserve internal links, external query strings, and fragments.
+
 ### [1.10.5][1.10.5] ###
 
 * Change author to litefeel
