@@ -25,7 +25,7 @@ class CommentsLinkOptimization {
 		add_action( 'init', array( $this, 'loadTranslations' ) );
 		add_action( 'template_redirect', array( $this, 'checkRedirect' ), 0 );
 		add_filter( 'comment_text', array( $this, 'modifyCommentText' ), 99 );
-		add_filter( 'get_comment_author_url', array( $this, 'modifyCommentAuthorUrl' ), 99 );
+		add_filter( 'get_comment_author_url', array( $this, 'modifyCommentAuthorUrl' ), 99, 3 );
 	}
 
 	public function loadTranslations() {
@@ -75,8 +75,22 @@ class CommentsLinkOptimization {
 		);
 	}
 
-	public function modifyCommentAuthorUrl( $url ) {
-		return is_admin() ? $url : $this->interstitial( $url );
+	public function modifyCommentAuthorUrl( $url, $comment_id = 0, $comment = null ) {
+		if ( is_admin() ) {
+			return $url;
+		}
+
+		// Core passes a display-escaped URL. Sign the original only when it
+		// corresponds to the filtered value, so earlier overrides still apply.
+		if ( $comment instanceof WP_Comment && '' !== $url ) {
+			$raw_url = $comment->comment_author_url;
+			if ( esc_url( $raw_url, array( 'http', 'https' ) ) === $url ) {
+				$wrapped = $this->interstitial( $raw_url );
+				return $wrapped === $raw_url ? $url : $wrapped;
+			}
+		}
+
+		return $this->interstitial( $url );
 	}
 
 	public function modifyCommentText( $text ) {
